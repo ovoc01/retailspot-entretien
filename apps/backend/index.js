@@ -3,6 +3,8 @@ import mongoose from "mongoose";
 import dotenv from "dotenv";
 import cors from "cors";
 
+import campaignRoutes from "./routes/campaignRoutes.js";
+
 dotenv.config();
 
 const app = express();
@@ -12,6 +14,8 @@ const MONGO_URI = process.env.MONGO_URI || "mongodb://localhost:27017/adtech";
 app.use(express.json());
 app.use(cors());
 
+app.use("/campaigns", campaignRoutes);
+
 app.get("/health", (req, res) => {
   res.json({ status: "ok", message: "Le backend AdTech fonctionne !" });
 });
@@ -19,11 +23,9 @@ app.get("/health", (req, res) => {
 mongoose
   .connect(MONGO_URI)
   .then(() => {
-    console.log("Connecté avec succès à MongoDB");
+    console.log(" Connecté avec succès à MongoDB");
     app.listen(PORT, () => {
-      console.log(`Serveur démarré sur http://localhost:${PORT}`);
+      console.log(` Serveur démarré sur http://localhost:${PORT}`);
     });
   })
-  .catch((err) => {
-    console.error("Erreur de connexion MongoDB:", err);
-  });
+  .catch((err) => console.error(" Erreur de connexion MongoDB:", err));
