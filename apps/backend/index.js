@@ -1,0 +1,29 @@
+import express from "express";
+import mongoose from "mongoose";
+import dotenv from "dotenv";
+import cors from "cors";
+
+dotenv.config();
+
+const app = express();
+const PORT = process.env.PORT || 3000;
+const MONGO_URI = process.env.MONGO_URI || "mongodb://localhost:27017/adtech";
+
+app.use(express.json());
+app.use(cors());
+
+app.get("/health", (req, res) => {
+  res.json({ status: "ok", message: "Le backend AdTech fonctionne !" });
+});
+
+mongoose
+  .connect(MONGO_URI)
+  .then(() => {
+    console.log("Connecté avec succès à MongoDB");
+    app.listen(PORT, () => {
+      console.log(`Serveur démarré sur http://localhost:${PORT}`);
+    });
+  })
+  .catch((err) => {
+    console.error("Erreur de connexion MongoDB:", err);
+  });
