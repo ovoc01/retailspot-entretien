@@ -3,7 +3,8 @@ import mongoose from "mongoose";
 import dotenv from "dotenv";
 import cors from "cors";
 
-import campaignRoutes from "./routes/campaignRoutes.js";
+import campaignRoutes from "./routes/campaignRoute.js";
+import adRoutes from "./routes/adRoute.js";
 
 dotenv.config();
 
@@ -15,7 +16,7 @@ app.use(express.json());
 app.use(cors());
 
 app.use("/campaigns", campaignRoutes);
-
+app.use("/serve-ad", adRoutes);
 app.get("/health", (req, res) => {
   res.json({ status: "ok", message: "Le backend AdTech fonctionne !" });
 });
