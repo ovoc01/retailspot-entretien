@@ -5,6 +5,7 @@ import cors from "cors";
 
 import campaignRoutes from "./routes/campaignRoute.js";
 import adRoutes from "./routes/adRoute.js";
+import statsRoutes from "./routes/statsRoute.js";
 
 dotenv.config();
 
@@ -17,6 +18,7 @@ app.use(cors());
 
 app.use("/campaigns", campaignRoutes);
 app.use("/serve-ad", adRoutes);
+app.use("/stats", statsRoutes);
 app.get("/health", (req, res) => {
   res.json({ status: "ok", message: "Le backend AdTech fonctionne !" });
 });
