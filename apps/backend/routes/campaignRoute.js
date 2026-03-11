@@ -1,8 +1,12 @@
 import express from "express";
-import { createCampaign } from "../controllers/campaignController.js";
+import {
+  createCampaign,
+  getCampaigns,
+} from "../controllers/campaignController.js";
 
 const router = express.Router();
 
 router.post("/", createCampaign);
+router.get("/", getCampaigns);
 
 export default router;
