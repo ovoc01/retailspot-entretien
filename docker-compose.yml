@@ -24,5 +24,21 @@ services:
       - /app/node_modules
     restart: unless-stopped
 
+  frontend:
+    build:
+      context: ./apps/frontend
+    container_name: adtech-frontend
+    ports:
+      - "3001:3001"
+    environment:
+      - NEXT_PUBLIC_API_URL=http://localhost:3000
+    depends_on:
+      - backend
+    volumes:
+      - ./apps/frontend:/app
+      - /app/node_modules
+      - /app/.next
+    restart: unless-stopped
+
 volumes:
   mongodb_data:
